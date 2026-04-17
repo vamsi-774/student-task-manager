@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>📚 Student Planner</h1>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="calendar">
+    <h2>📅 Upcoming Tasks</h2>
+    <ul id="taskList"></ul>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="form">
+    <h2>➕ Add Task</h2>
+
+    <label>Type:</label>
+    <select id="type">
+      <option>Personal</option>
+      <option>Work</option>
+    </select>
+
+    <label>Date:</label>
+    <input type="date" id="date">
+
+    <label>Task Name:</label>
+    <input type="text" id="taskName" oninput="previewTask()">
+
+    <p id="preview"></p>
+
+    <button onclick="addTask()">Add Task</button>
+  </div>
+
+</div>
+
+<!-- Upcoming Table -->
+<h2>🟡 Upcoming Tasks</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Done</th>
+      <th>Type</th>
+      <th>Date</th>
+      <th>Task</th>
+      <th>Deadline</th>
+    </tr>
+  </thead>
+  <tbody id="upcomingTable"></tbody>
+</table>
+
+<!-- Completed Table -->
+<h2>🟢 Completed Tasks</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Date</th>
+      <th>Task</th>
+      <th>Completed At</th>
+    </tr>
+  </thead>
+  <tbody id="completedTable"></tbody>
+</table>
+
+<!-- Chart -->
+<h2>📊 Weekly Report</h2>
+<canvas id="weeklyChart" width="400" height="400"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
